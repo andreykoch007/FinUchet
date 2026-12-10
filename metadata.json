@@ -1,0 +1,6 @@
+{
+  "name": "ФинУчёт",
+  "description": "Веб-приложение для учёта личных финансов: кошельки, категории, контроль бюджета, аналитика и экспорт в Excel и CSV.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

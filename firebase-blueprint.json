@@ -1,0 +1,259 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Профиль пользователя и корневой документ рабочего пространства.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Идентификатор пользователя Firebase Auth."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Отображаемое имя пользователя."
+        },
+        "defaultCurrency": {
+          "type": "string",
+          "enum": ["RUB", "USD", "EUR"],
+          "description": "Основная валюта отчётности."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Время создания профиля на сервере."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Время последнего обновления профиля."
+        }
+      },
+      "required": ["uid", "displayName", "defaultCurrency", "createdAt", "updatedAt"]
+    },
+    "Wallet": {
+      "title": "Wallet",
+      "description": "Финансовый кошелёк или счёт пользователя.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID владельца кошелька."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Название кошелька."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["card", "cash", "savings", "investment"],
+          "description": "Тип счёта."
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["RUB", "USD", "EUR"],
+          "description": "Валюта кошелька."
+        },
+        "initialBalance": {
+          "type": "number",
+          "description": "Начальный остаток на счёте."
+        },
+        "color": {
+          "type": "string",
+          "enum": ["forest", "cobalt", "ochre", "terracotta", "plum"],
+          "description": "Акцентный цвет из сдержанной палитры."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Время создания кошелька."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Время последнего обновления кошелька."
+        }
+      },
+      "required": ["ownerId", "name", "type", "currency", "initialBalance", "color", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Категория доходов или расходов.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID владельца категории."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50,
+          "description": "Название категории."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["expense", "income"],
+          "description": "Направление операции."
+        },
+        "color": {
+          "type": "string",
+          "enum": ["forest", "cobalt", "ochre", "terracotta", "plum"],
+          "description": "Цвет категории на графиках."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Время создания категории."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Время обновления категории."
+        }
+      },
+      "required": ["ownerId", "name", "type", "color", "createdAt", "updatedAt"]
+    },
+    "Budget": {
+      "title": "Budget",
+      "description": "Месячный бюджет по категории расходов.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID владельца бюджета."
+        },
+        "categoryId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Идентификатор категории расходов."
+        },
+        "limitAmount": {
+          "type": "number",
+          "description": "Месячный лимит расходов в основной валюте."
+        },
+        "period": {
+          "type": "string",
+          "enum": ["monthly"],
+          "description": "Период действия бюджета."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Время создания бюджета."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Время обновления бюджета."
+        }
+      },
+      "required": ["ownerId", "categoryId", "limitAmount", "period", "createdAt", "updatedAt"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Финансовая операция: доход, расход или перевод между кошельками.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID владельца операции."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["expense", "income", "transfer"],
+          "description": "Тип операции."
+        },
+        "amount": {
+          "type": "number",
+          "description": "Положительная сумма операции."
+        },
+        "walletId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Исходный кошелёк или кошелёк зачисления."
+        },
+        "toWalletId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^(|[a-zA-Z0-9_\\-]+)$",
+          "description": "Кошелёк назначения для переводов, иначе пустая строка."
+        },
+        "categoryId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^(|[a-zA-Z0-9_\\-]+)$",
+          "description": "Категория операции или пустая строка для перевода."
+        },
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Дата операции в формате YYYY-MM-DD."
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Комментарий к операции."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Время создания записи."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Время обновления записи."
+        }
+      },
+      "required": ["ownerId", "type", "amount", "walletId", "toWalletId", "categoryId", "date", "note", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Корневой профиль пользователя."
+    },
+    "/users/{userId}/wallets/{walletId}": {
+      "schema": { "$ref": "#/entities/Wallet" },
+      "description": "Кошельки пользователя."
+    },
+    "/users/{userId}/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Категории доходов и расходов пользователя."
+    },
+    "/users/{userId}/budgets/{budgetId}": {
+      "schema": { "$ref": "#/entities/Budget" },
+      "description": "Лимиты бюджетов по категориям."
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "Журнал финансовых операций пользователя."
+    }
+  }
+}
